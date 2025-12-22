@@ -36,6 +36,6 @@ export async function getUserMessages(): Promise<Message[] | null> {
     return res.json();
   } catch (err) {
     console.error("getUserMessages error:", err);
-    return [];
+    throw err;
   }
 }
