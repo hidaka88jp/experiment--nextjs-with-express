@@ -15,6 +15,11 @@ export default async function DashboardPage() {
   const user = await getUserBySession();
   const messages = await getUserMessages();
 
+  // Session Token Expired or unmatched
+  if (!user || messages === null) {
+    redirect("/login");
+  }
+
   return (
     <div className="px-4 pt-4 pb-5 sm:px-8 sm:pt-9 sm:pb-7">
       <div className="mx-auto flex w-full max-w-94 sm:max-w-md flex-col">

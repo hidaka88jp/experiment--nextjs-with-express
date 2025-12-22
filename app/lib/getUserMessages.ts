@@ -8,12 +8,12 @@ export type Message = {
   updatedAt: string;
 };
 
-export async function getUserMessages(): Promise<Message[]> {
+export async function getUserMessages(): Promise<Message[] | null> {
   try {
     const cookieStore = await cookies();
     const token = cookieStore.get("session_token");
 
-    if (!token) return []; // unlogged-in
+    if (!token) return null; // unlogged-in
 
     const res = await fetch(process.env.INTERNAL_MESSAGES_USER_URL!, {
       method: "GET",
@@ -23,10 +23,15 @@ export async function getUserMessages(): Promise<Message[]> {
       cache: "no-store",
     });
 
-    if (!res.ok) {
-      console.error("Failed to fetch user messages:", res.status);
-      return [];
+    // Session Token Expired
+    if (res.status === 401) {
+      return null;
     }
+
+    // Other errors
+  if (!res.ok) {
+    throw new Error(`Failed to fetch messages: ${res.status}`);
+  }
 
     return res.json();
   } catch (err) {
