@@ -1,16 +1,15 @@
 import Link from "next/link";
-import { cookies } from "next/headers";
 import { getAllMessages } from "@/app/lib/getAllMessages";
+import { getUserBySession } from "@/app/lib/getUserBySession";
 
 import { PostForm } from "@/components/PostForm";
 import { LogoutButton } from "@/components/LogoutButton";
 import { GuestLoginButton } from "@/components/GuestLoginButton";
 
 export default async function Home() {
-  const cookieStore = await cookies();
-  const token = cookieStore.get("session_token");
+  const user = await getUserBySession();
 
-  const isLoggedIn = !!token;
+  const isLoggedIn = !!user;
 
   const messages = await getAllMessages();
 
