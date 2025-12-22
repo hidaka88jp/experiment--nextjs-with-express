@@ -1,13 +1,16 @@
-// import { cookies } from "next/headers";
-// import { redirect } from "next/navigation";
+import { redirect } from "next/navigation";
 import Link from "next/link";
 
+import { getUserBySession } from "@/app/lib/getUserBySession";
 import LoginForm from "@/components/LoginForm";
 
 export default async function loginPage() {
-  // const cookieStore = await cookies();
-  // const token = cookieStore.get("session_token");
-  // if (token) redirect("/dashboard");
+  const user = await getUserBySession();
+
+  // When Session is valid, redirect to dashboard
+  if (user) {
+    redirect("/dashboard");
+  }
 
   return (
     <div className="px-4 pt-4 pb-5 sm:px-8 sm:pt-9 sm:pb-7">
