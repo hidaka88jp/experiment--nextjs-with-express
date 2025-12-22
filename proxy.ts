@@ -5,7 +5,7 @@ export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
   const token = req.cookies.get("session_token");
 
-  // 例： /dashboard を保護する
+  // Protect /dashboard route
   if (pathname.startsWith("/dashboard") && !token) {
     console.log("[proxy] redirect → /login");
     return NextResponse.redirect(new URL("/login", req.url));

@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 
 export async function logoutAction() {
   const cookieStore = await cookies();
-  cookieStore.delete("session_token"); // 👈 Cookie 削除
+  cookieStore.delete("session_token"); // Delete cookie
 
-  redirect("/login"); // 👈 ログインページへ戻す
+  redirect("/login"); // Redirect to login page
 }
