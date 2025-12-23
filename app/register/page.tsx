@@ -1,13 +1,13 @@
-import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { RegisterForm } from "@/components/RegisterForm";
+import { getUserBySession } from "@/app/lib/getUserBySession";
 
 export default async function RegisterPage() {
-  const cookieStore = await cookies();
-  const token = cookieStore.get("session_token");
+  const user = await getUserBySession();
 
-  if (token) {
+  // When Session is valid, redirect to dashboard
+  if (user) {
     redirect("/dashboard");
   }
 

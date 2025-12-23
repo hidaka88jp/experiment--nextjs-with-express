@@ -16,7 +16,7 @@ export default async function DashboardPage() {
   const messages = await getUserMessages();
 
   // Session Token Expired or unmatched
-  if (!user || messages === null) {
+  if (user === null || messages === null) {
     redirect("/login");
   }
 
